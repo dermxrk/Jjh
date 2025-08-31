@@ -156,49 +156,15 @@
         
         /* Sections */
         .section {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            display: none;
+            min-height: 100vh;
             padding: 2rem;
+            position: relative;
             overflow: hidden;
-            transition: transform 0.5s ease;
-            transform: translateX(100%);
         }
         
         .active {
-            transform: translateX(0);
-        }
-        
-        /* Navigation buttons */
-        .nav-button {
-            position: fixed;
-            bottom: 20px;
-            z-index: 50;
-            background-color: rgba(255, 255, 255, 0.8);
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-        }
-        
-        .nav-button:hover {
-            transform: scale(1.1);
-            background-color: rgba(255, 255, 255, 1);
-        }
-        
-        .prev-button {
-            left: 20px;
-        }
-        
-        .next-button {
-            right: 20px;
         }
         
         /* Dark theme for movie section */
@@ -228,23 +194,70 @@
                 transform: translateY(-15px) rotate(5deg);
             }
         }
+
+        /* Navigation buttons */
+        .nav-button {
+            position: fixed;
+            bottom: 30px;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 50;
+        }
+
+        .nav-button:hover {
+            transform: scale(1.1);
+            background-color: #dc2626;
+        }
+
+        .prev-button {
+            left: 30px;
+        }
+
+        .next-button {
+            right: 30px;
+        }
+
+        /* Movie navigation */
+        .movie-navigation {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .movie-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .movie-dot.active {
+            background-color: #ef4444;
+            transform: scale(1.2);
+        }
     </style>
 </head>
 <body>
     <!-- Navigation buttons -->
-    <div class="nav-button prev-button hidden">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-    </div>
-    <div class="nav-button next-button">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-    </div>
+    <button class="nav-button prev-button hidden" id="prevButton">←</button>
+    <button class="nav-button next-button" id="nextButton">→</button>
 
     <!-- Section 1: Initial Letter -->
-    <section id="section1" class="section active flex items-center justify-center">
+    <section id="section1" class="section active items-center justify-center">
         <div class="letter relative cursor-pointer" id="initial-letter">
             <div class="wings left-wing"></div>
             <div class="wings right-wing"></div>
@@ -252,9 +265,9 @@
             <p class="text-center">Klicke auf diesen Brief, um zu öffnen</p>
         </div>
     </section>
-        
+    
     <!-- Section 2: Scratch Card -->
-    <section id="section2" class="section flex items-center justify-center">
+    <section id="section2" class="section items-center justify-center">
         <div class="scratch-container">
             <div class="letter" id="hidden-message">
                 <h2 class="dancing-font text-3xl text-center text-red-600 mb-4">Geheime Nachricht</h2>
@@ -272,51 +285,57 @@
             </button>
         </div>
     </section>
-        
+    
     <!-- Section 3: Movie Selection -->
-    <section id="section3" class="section dark-theme">
-        <div class="container mx-auto py-12">
+    <section id="section3" class="section dark-theme items-center justify-center">
+        <div class="container mx-auto py-12 px-4">
             <h1 class="dancing-font text-4xl text-center text-red-400 mb-12">Welche Filmidee gefällt dir?</h1>
-                        
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+            
+            <div class="relative w-full max-w-2xl mx-auto">
                 <!-- Movie 1 -->
-                <div class="movie-card bg-white rounded-lg shadow-lg overflow-hidden" data-movie="1">
+                <div class="movie-card bg-white rounded-lg shadow-lg overflow-hidden movie-slide active" data-movie="1">
                     <div class="movie-poster" style="background-image: url('https://m.media-amazon.com/images/M/MV5BZDE5YjA1YjUtZGU2My00YzQ5LTk0OTMtYTNjYzY0YzVlYjVkXkEyXkFqcGdeQXVyMTUzMTg2ODkz._V1_FMjpg_UX1000_.jpg');"></div>
                     <div class="p-4">
                         <h3 class="font-bold text-xl mb-2">Bride Hard</h3>
                         <p class="text-gray-600">Komödie, Action</p>
                     </div>
                 </div>
-                                
+                
                 <!-- Movie 2 -->
-                <div class="movie-card bg-white rounded-lg shadow-lg overflow-hidden" data-movie="2">
+                <div class="movie-card bg-white rounded-lg shadow-lg overflow-hidden movie-slide" data-movie="2">
                     <div class="movie-poster" style="background-image: url('https://m.media-amazon.com/images/M/MV5BZWRlYjI3YzgtOTYyMC00YzEwLTk3YjQtYzY1YzY1Y2Q5YjVkXkEyXkFqcGdeQXVyMTUzMTg2ODkz._V1_.jpg');"></div>
                     <div class="p-4">
                         <h3 class="font-bold text-xl mb-2">Die Rosenschlacht</h3>
                         <p class="text-gray-600">Komödie, Drama</p>
                     </div>
                 </div>
-                                
+                
                 <!-- Movie 3 -->
-                <div class="movie-card bg-white rounded-lg shadow-lg overflow-hidden" data-movie="3">
+                <div class="movie-card bg-white rounded-lg shadow-lg overflow-hidden movie-slide" data-movie="3">
                     <div class="movie-poster" style="background-image: url('https://m.media-amazon.com/images/M/MV5BZGY3YzYwYjMtYjY4Zi00OTY1LWI4YjQtYzY1YzY1Y2Q5YjVkXkEyXkFqcGdeQXVyMTUzMTg2ODkz._V1_.jpg');"></div>
                     <div class="p-4">
                         <h3 class="font-bold text-xl mb-2">WEAPONS</h3>
                         <p class="text-gray-600">Horror</p>
                     </div>
                 </div>
+
+                <div class="movie-navigation" id="movieDots">
+                    <div class="movie-dot active" data-index="0"></div>
+                    <div class="movie-dot" data-index="1"></div>
+                    <div class="movie-dot" data-index="2"></div>
+                </div>
             </div>
         </div>
     </section>
-        
+    
     <!-- Section 4: Confirmation -->
-    <section id="section4" class="section dark-theme flex items-center justify-center">
+    <section id="section4" class="section dark-theme items-center justify-center">
         <div class="letter text-center">
             <h1 class="dancing-font text-4xl text-red-400 mb-6">Filmauswahl erfolgreich an Mark übermittelt</h1>
             <p class="text-xl">Ich freue mich auf unser Date! ❤️</p>
         </div>
     </section>
-        
+    
     <!-- Movie Modals -->
     <div id="movie1-modal" class="modal">
         <div class="modal-content">
@@ -331,12 +350,12 @@
             </button>
         </div>
     </div>
-        
+    
     <div id="movie2-modal" class="modal">
         <div class="modal-content">
             <h2 class="font-bold text-2xl mb-2">Die Rosenschlacht</h2>
             <p class="text-gray-600 mb-4">Komödie, Drama</p>
-            <p class="mb-4">Für das Bilderbuchehepaar Ivy (Olivia Colman) und Theo (Benedict Cumberbatch) scheint das Leben wunderbar leicht zu sein: erfolgreiche Karrieren, eine liebevolle Ehe, großartige Kinder. Doch hinter der Fassade ihres vermeintlich perfekten Lebens braut sich ein Sturm zusammen. Als Theos Karriere einen empfindlichen Knick erleidet, nimmt Ivys hingegen steil an Fahrt auf. Zwischen den beiden entzündet sich ein explosives Feuerwerk aus harter Konkurrenz und versteckten Ressentiments. DIE ROSENSCHLACHT ist die Neuinterpretation des Filmklassikers „Der Rosenkrieg" von 1989, der auf dem gleichnamigen Roman von Warren Adler basiert.</p>
+            <p class="mb-4">Für das Bilderbuchehepaar Ivy (Olivia Colman) und Theo (Benedict Cumberbatch) scheint das Leben wunderbar leicht zu sein: erfolgreiche Karrieren, eine liebevolle Ehe, großartige Kinder. Doch hinter der Fassade ihres vermeintlich perfekten Lebens braut sich ein Sturm zusammen. Als Theos Karriere einen empfindlichen Knick erleidet, nimmt Ivys hingegen steil an Fahrt auf. Zwischen den beiden entzündet sich ein explosives Feuerwerk aus harter Konkurrenz und versteckten Ressentiments. DIE ROSENSCHLACHT ist die Neuinterpretation des Filmklassikers „Der Rosenkrieg“ von 1989, der auf dem gleichnamigen Roman von Warren Adler basiert.</p>
             <a href="https://youtu.be/1KxnGlkVCGU" target="_blank" class="inline-block bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded transition-all">
                 Trailer ansehen
             </a>
@@ -345,7 +364,7 @@
             </button>
         </div>
     </div>
-        
+    
     <div id="movie3-modal" class="modal">
         <div class="modal-content">
             <h2 class="font-bold text-2xl mb-2">WEAPONS</h2>
@@ -362,116 +381,147 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Slide navigation logic
+            // Current slide index
+            let currentSlide = 0;
             const sections = document.querySelectorAll('.section');
-            const prevButton = document.querySelector('.prev-button');
-            const nextButton = document.querySelector('.next-button');
-            let currentSection = 0;
+            const prevButton = document.getElementById('prevButton');
+            const nextButton = document.getElementById('nextButton');
             
-            // Initialize sections
-            sections.forEach((section, index) => {
-                if (index === 0) {
-                    section.classList.add('active');
-                } else {
+            // Movie slides
+            const movieSlides = document.querySelectorAll('.movie-slide');
+            const movieDots = document.querySelectorAll('.movie-dot');
+            let currentMovieIndex = 0;
+
+            // Create floating hearts
+            createHearts();
+            
+            // Navigation functions
+            function showSlide(index) {
+                // Hide all sections
+                sections.forEach(section => {
                     section.classList.remove('active');
-                }
-            });
-            
-            // Update navigation buttons
-            function updateNavButtons() {
-                prevButton.classList.toggle('hidden', currentSection === 0);
-                nextButton.classList.toggle('hidden', currentSection === sections.length - 1);
-            }
-            
-            // Go to specific section
-            function goToSection(index) {
-                if (index < 0 || index >= sections.length) return;
+                });
                 
-                sections[currentSection].classList.remove('active');
-                currentSection = index;
-                sections[currentSection].classList.add('active');
-                updateNavButtons();
+                // Show selected section
+                sections[index].classList.add('active');
+                
+                // Update navigation buttons visibility
+                prevButton.classList.toggle('hidden', index === 0);
+                nextButton.classList.toggle('hidden', index === sections.length - 1);
+                
+                currentSlide = index;
             }
             
-            // Next button click
-            nextButton.addEventListener('click', function() {
-                goToSection(currentSection + 1);
-            });
+            // Next slide
+            function nextSlide() {
+                if (currentSlide < sections.length - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            }
             
-            // Prev button click
-            prevButton.addEventListener('click', function() {
-                goToSection(currentSection - 1);
-            });
+            // Previous slide
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            }
+            
+            // Navigation button events
+            nextButton.addEventListener('click', nextSlide);
+            prevButton.addEventListener('click', prevSlide);
             
             // Keyboard navigation
             document.addEventListener('keydown', function(e) {
                 if (e.key === 'ArrowRight') {
-                    goToSection(currentSection + 1);
+                    nextSlide();
                 } else if (e.key === 'ArrowLeft') {
-                    goToSection(currentSection - 1);
+                    prevSlide();
                 }
             });
-            
-            // Initialize navigation buttons
-            updateNavButtons();
 
-            // Create floating hearts
-            createHearts();
-                        
+            // Movie navigation functions
+            function showMovie(index) {
+                movieSlides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                
+                movieDots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+                
+                currentMovieIndex = index;
+            }
+            
+            // Movie dot navigation
+            movieDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    showMovie(index);
+                });
+            });
+            
+            // Auto-rotate movies (optional)
+            let movieInterval = setInterval(() => {
+                if (currentSlide === 2) { // Only on movie section
+                    const nextIndex = (currentMovieIndex + 1) % movieSlides.length;
+                    showMovie(nextIndex);
+                }
+            }, 5000);
+            
             // Section 1: Initial letter click
             document.getElementById('initial-letter').addEventListener('click', function() {
                 this.classList.add('opacity-0', 'scale-90');
                 setTimeout(() => {
-                    goToSection(1);
+                    nextSlide();
                     initScratchCard();
                 }, 500);
             });
-                        
+            
             // Section 2: Scratch card
             function initScratchCard() {
                 const canvas = document.getElementById('scratch-canvas');
                 const ctx = canvas.getContext('2d');
                 const container = document.querySelector('.scratch-container');
                 const hiddenMessage = document.getElementById('hidden-message');
-                                
+                
                 // Set canvas size
                 function resizeCanvas() {
                     canvas.width = container.offsetWidth;
                     canvas.height = hiddenMessage.offsetHeight;
                 }
-                                
+                
                 resizeCanvas();
                 window.addEventListener('resize', resizeCanvas);
-                                
+                
                 // Initial fill
                 ctx.fillStyle = '#cccccc';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.globalCompositeOperation = 'destination-out';
-                                
+                
                 let isDrawing = false;
-                                
+                
                 // Mouse events
                 canvas.addEventListener('mousedown', startDrawing);
                 canvas.addEventListener('mousemove', draw);
                 canvas.addEventListener('mouseup', stopDrawing);
                 canvas.addEventListener('mouseout', stopDrawing);
-                                
+                
                 // Touch events
                 canvas.addEventListener('touchstart', startDrawing);
                 canvas.addEventListener('touchmove', draw);
                 canvas.addEventListener('touchend', stopDrawing);
-                                
+                
                 function startDrawing(e) {
                     isDrawing = true;
                     draw(e);
                 }
-                                
+                
                 function draw(e) {
                     if (!isDrawing) return;
-                                            
+                    
                     const rect = canvas.getBoundingClientRect();
                     let x, y;
-                                            
+                    
                     if (e.type.includes('touch')) {
                         x = e.touches[0].clientX - rect.left;
                         y = e.touches[0].clientY - rect.top;
@@ -479,32 +529,32 @@
                         x = e.clientX - rect.left;
                         y = e.clientY - rect.top;
                     }
-                                            
+                    
                     ctx.beginPath();
                     ctx.arc(x, y, 20, 0, Math.PI * 2);
                     ctx.fill();
-                                            
+                    
                     // Check if enough is scratched
                     checkScratched();
                 }
-                                
+                
                 function stopDrawing() {
                     isDrawing = false;
                 }
-                                
+                
                 function checkScratched() {
                     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                     const pixels = imageData.data;
                     let transparentPixels = 0;
-                                            
+                    
                     for (let i = 3; i < pixels.length; i += 4) {
                         if (pixels[i] === 0) {
                             transparentPixels++;
                         }
                     }
-                                            
+                    
                     const percentScratched = (transparentPixels / (pixels.length / 4)) * 100;
-                                            
+                    
                     if (percentScratched > 60) {
                         canvas.style.opacity = '0';
                         setTimeout(() => {
@@ -513,18 +563,18 @@
                         }, 500);
                     }
                 }
-                                
+                
                 // Accept buttons
                 const acceptButtons = document.querySelectorAll('#accept-buttons button');
                 acceptButtons.forEach(button => {
                     button.addEventListener('click', function() {
-                        goToSection(2);
+                        nextSlide();
                         createDarkHearts();
                         createPopcorn();
                     });
                 });
             }
-                        
+            
             // Section 3: Movie selection
             const movieCards = document.querySelectorAll('.movie-card');
             movieCards.forEach(card => {
@@ -533,7 +583,7 @@
                     document.getElementById(`movie${movieId}-modal`).style.display = 'flex';
                 });
             });
-                        
+            
             // Close modals
             const closeButtons = document.querySelectorAll('.close-modal');
             closeButtons.forEach(button => {
@@ -541,34 +591,34 @@
                     this.closest('.modal').style.display = 'none';
                 });
             });
-                        
+            
             // When a movie is selected (from modal)
             const modals = document.querySelectorAll('.modal-content');
             modals.forEach(modal => {
                 modal.querySelector('a').addEventListener('click', function(e) {
                     e.stopPropagation();
                 });
-                                
+                
                 modal.addEventListener('click', function(e) {
                     if (e.target === this) {
                         const movieCard = document.querySelector(`.movie-card[data-movie="${this.parentElement.id.replace('movie', '').replace('-modal', '')}"]`);
                         movieCard.style.transform = 'translateX(-100vw) rotate(-30deg)';
                         movieCard.style.opacity = '0';
                         movieCard.style.transition = 'all 1s ease';
-                                                        
+                        
                         setTimeout(() => {
                             this.parentElement.style.display = 'none';
-                            goToSection(3);
+                            nextSlide();
                         }, 800);
                     }
                 });
             });
-                        
+            
             // Create floating hearts for light theme
             function createHearts() {
                 const section1 = document.getElementById('section1');
                 const heartCount = 15;
-                                
+                
                 for (let i = 0; i < heartCount; i++) {
                     const heart = document.createElement('div');
                     heart.className = 'heart';
@@ -580,12 +630,12 @@
                     section1.appendChild(heart);
                 }
             }
-                        
+            
             // Create floating hearts for dark theme
             function createDarkHearts() {
                 const section3 = document.getElementById('section3');
                 const heartCount = 15;
-                                
+                
                 for (let i = 0; i < heartCount; i++) {
                     const heart = document.createElement('div');
                     heart.className = 'heart dark-heart';
@@ -597,12 +647,12 @@
                     section3.appendChild(heart);
                 }
             }
-                        
+            
             // Create popcorn for movie section
             function createPopcorn() {
                 const section3 = document.getElementById('section3');
                 const popcornCount = 10;
-                                
+                
                 for (let i = 0; i < popcornCount; i++) {
                     const popcorn = document.createElement('div');
                     popcorn.className = 'popcorn';
@@ -614,6 +664,10 @@
                     section3.appendChild(popcorn);
                 }
             }
+
+            // Initialize first slide
+            showSlide(0);
+            showMovie(0);
         });
     </script>
 </body>
